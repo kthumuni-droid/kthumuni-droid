@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>pixelkivuki (Kelvin Kamau) - Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d1117;
+    --card:#161b22;
+    --card-2:#1c2128;
+    --border:#30363d;
+    --text:#c9d1d9;
+    --muted:#8b949e;
+    --blue:#58a6ff;
+    --green:#3fb950;
+    --purple:#bc8cff;
+    --gold:#d4af37;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;}
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  code,.mono{font-family:'JetBrains Mono',Consolas,monospace;}
+
+  .topbar{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;
+    padding:14px clamp(16px,5vw,60px);background:rgba(13,17,23,.95);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.05rem;}
+  .logo svg{width:28px;height:28px;fill:#fff;}
+  .search{
+    flex:1;max-width:420px;display:flex;align-items:center;gap:8px;
+    background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--muted);font-size:.8rem;
+  }
+  .search kbd{margin-left:auto;border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:.7rem;}
+  .top-links{display:flex;gap:20px;margin-left:auto;font-size:.85rem;flex-wrap:wrap;}
+  .top-links a{color:var(--text);}
+  .top-links a:hover{color:var(--blue);}
+
+  .hero{padding:60px clamp(16px,6vw,80px) 40px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+  .hero::before{
+    content:"";position:absolute;left:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(88,166,255,.12),transparent 68%);pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:start;max-width:1100px;}
+  .avatar{
+    width:150px;height:150px;border-radius:50%;display:grid;place-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:3.6rem;font-weight:700;color:var(--gold);
+    background:linear-gradient(145deg,#21262d,#0d1117);border:2px solid var(--gold);
+    box-shadow:0 0 45px rgba(212,175,55,.18);
+  }
+  .hero h1{font-size:clamp(2rem,5vw,3rem);color:#fff;font-weight:800;letter-spacing:-.03em;}
+  .handle{font-size:1.35rem;color:var(--muted);font-weight:300;}
+  .bio{max-width:720px;margin:16px 0 20px;font-size:1.02rem;color:#b9c4cf;}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin-bottom:22px;}
+  .meta span{display:flex;align-items:center;gap:7px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--border);
+    border-radius:20px;font-size:.75rem;color:var(--muted);background:var(--card);
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+
+  .layout{max-width:1100px;margin:0 auto;padding:40px clamp(16px,6vw,80px);display:grid;grid-template-columns:1fr 300px;gap:40px;}
+  .section{margin-bottom:48px;}
+  .section-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:20px;}
+  .section-title h2{font-size:1.15rem;color:#fff;font-weight:600;}
+  .section-title a{font-size:.8rem;}
+
+  .repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .repo{
+    background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .repo:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 12px 32px rgba(0,0,0,.4);}
+  .repo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .repo-name{color:var(--blue);font-weight:600;font-size:.97rem;}
+  .star{font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:5px;padding:2px 7px;}
+  .repo p{color:var(--muted);font-size:.85rem;min-height:48px;}
+  .repo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.75rem;color:var(--muted);}
+  .lang{display:flex;align-items:center;gap:6px;}
+  .lang i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .tag{font-size:.68rem;padding:2px 7px;border:1px solid var(--border);border-radius:12px;}
+
+  .heatmap{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;overflow-x:auto;}
+  .heatmap-grid{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:4px;margin-top:12px;}
+  .cell{width:12px;height:12px;border-radius:2px;background:#161b22;}
+  .cell.l1{background:#0e4429;}.cell.l2{background:#006d32;}.cell.l3{background:#26a641;}.cell.l4{background:#39d353;}
+  .heatmap-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.75rem;color:var(--muted);}
+  .legend{display:flex;align-items:center;gap:4px;}
+  .legend .cell{width:11px;height:11px;}
+
+  .timeline{border-left:1px solid var(--border);padding-left:22px;}
+  .tl-item{position:relative;margin-bottom:22px;}
+  .tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(88,166,255,.15);}
+  .tl-item strong{color:#fff;display:block;font-size:.93rem;}
+  .tl-item span{color:var(--muted);font-size:.84rem;}
+
+  .skill{margin-bottom:16px;}
+  .skill-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px;}
+  .bar{height:7px;border-radius:5px;background:#21262d;overflow:hidden;}
+  .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--blue),var(--purple));width:0;transition:width 1.4s ease;}
+
+  .side-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:18px;}
+  .side-card h3{font-size:.9rem;color:#fff;margin-bottom:14px;}
+  .side-card p{font-size:.85rem;color:var(--muted);}
+  .info-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.82rem;}
+  .info-line:last-child{border:none;}
+  .info-line span:first-child{color:var(--muted);}
+  .info-line span:last-child{text-align:right;color:#fff;}
+  .goal{font-size:.85rem;color:var(--muted);padding:7px 0;display:flex;gap:9px;}
+  .goal b{color:var(--green);}
+
+  footer{border-top:1px solid var(--border);text-align:center;padding:40px 20px;color:var(--muted);font-size:.82rem;}
+  footer .foot-brand{color:#fff;font-weight:700;margin-bottom:6px;}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.show{opacity:1;transform:none;}
+
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .search{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.42 7.42 0 0 1 8 4c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <span>portfolio<span style="color:var(--blue)">.me</span></span>
+  </div>
+  <div class="search">&#128269; Search repositories, skills, goals... <kbd>/</kbd></div>
+  <div class="top-links">
+    <a href="#projects">Projects</a>
+    <a href="#activity">Activity</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/pixelkivuki" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="avatar">KK</div>
+    <div>
+      <h1>Kelvin Kamau</h1>
+      <div class="handle mono">pixelkivuki</div>
+      <p class="bio">Christian &middot; Competent &middot; Hardworking &middot; Skilled &middot; Educative &middot; Innovative &middot; Leader. Building a life of purpose through education, communication and service.</p>
+      <div class="meta">
+        <span>&#128205; Boro Village, Kighumo Sub County, Muranga County</span>
+        <span>&#127979; Karatina University</span>
+        <span>&#128197; 2026</span>
+      </div>
+      <div>
+        <span class="badge"><span class="dot"></span> Open to learning &amp; collaboration</span>
+        <span class="badge">&#10014; Faith-driven</span>
+        <span class="badge">&#127942; Team leader</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <main>
+    <div class="section reveal" id="projects">
+      <div class="section-title"><h2>Featured projects</h2><a href="https://github.com/pixelkivuki" target="_blank" rel="noopener">View all &#8594;</a></div>
+      <div class="repo-grid">
+        <div class="repo">
+          <div class="repo-top"><span class="repo-name mono">pixelkivuki-portfolio</span><span class="star">&#9733; Star</span></div>
+          <p>A personal life portfolio showcasing identity, values, education and vision as a future professional teacher.</p>
+          <div class="repo-foot"><span class="lang"><i style="background:#e34c26"></i> HTML</span><span class="tag">Portfolio</span></div>
+        </div>
+        <div class="repo">
+          <div class="repo-top"><span class="repo-name mono">edu-science-journey</span><span class="star">&#9733; Star</span></div>
+          <p>Notes, study plans and teaching resources from the Bachelor of Education Science at Karatina University.</p>
+          <div class="repo-foot"><span class="lang"><i style="background:#3776ab"></i> Python</span><span class="tag">Education</span></div>
+        </div>
+        <div class="repo">
+          <div class="repo-top"><span class="repo-name mono">communication-hub</span><span class="star">&#9733; Star</span></div>
+          <p>Ideas and tools for leadership, clear communication and innovative problem-solving in the community.</p>
+          <div class="repo-foot"><span class="lang"><i style="background:#f1e05a"></i> JavaScript</span><span class="tag">Leadership</span></div>
+        </div>
+        <div class="repo">
+          <div class="repo-top"><span class="repo-name mono">muranga-roots</span><span class="star">&#9733; Star</span></div>
+          <p>A tribute to home — Boro Village, Kighumo Sub County, Muranga County, where the journey began.</p>
+          <div class="repo-foot"><span class="lang"><i style="background:#563d7c"></i> CSS</span><span class="tag">Community</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section reveal" id="activity">
+      <div class="section-title"><h2>Contribution activity</h2><span class="mono" style="font-size:.75rem;color:var(--muted)">2026</span></div>
+      <div class="heatmap">
+        <div style="font-size:.82rem;color:var(--muted)">Building consistently, one disciplined day at a time.</div>
+        <div class="heatmap-grid" id="heatmap"></div>
+        <div class="heatmap-foot"><span>Less</span><div class="legend"><span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span></div><span>More</span></div>
+      </div>
+    </div>
+
+    <div class="section reveal" id="journey">
+      <div class="section-title"><h2>Journey &amp; goals</h2><span class="mono" style="font-size:.75rem;color:var(--muted)">timeline.md</span></div>
+      <div class="timeline">
+        <div class="tl-item"><strong>2026 &mdash; Karatina University</strong><span>First year, Bachelor of Education Science. The foundation of a teaching career.</span></div>
+        <div class="tl-item"><strong>Present &mdash; Purpose in progress</strong><span>Growing as a Christian, leader and communicator from Boro Village, Muranga.</span></div>
+        <div class="tl-item"><strong>Next &mdash; High school teacher</strong><span>Inspiring young learners with knowledge, discipline and character.</span></div>
+        <div class="tl-item"><strong>Future &mdash; University lecturer</strong><span>Becoming a great, honoured, respected and powerful educator.</span></div>
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="side-card reveal" id="about">
+      <h3>Profile</h3>
+      <div class="info-line"><span>Username</span><span class="mono">pixelkivuki</span></div>
+      <div class="info-line"><span>Home</span><span>Boro Village</span></div>
+      <div class="info-line"><span>County</span><span>Muranga</span></div>
+      <div class="info-line"><span>Sub County</span><span>Kighumo</span></div>
+      <div class="info-line"><span>Faith</span><span>Christian</span></div>
+      <div class="info-line"><span>University</span><span>Karatina</span></div>
+      <div class="info-line"><span>Course</span><span>B.Ed Science</span></div>
+      <div class="info-line"><span>Level</span><span>Year 1 &middot; 2026</span></div>
+    </div>
+
+    <div class="side-card reveal">
+      <h3>Skills</h3>
+      <div class="skill"><div class="skill-row"><span>Leadership</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>Communication</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>Education</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>Innovation</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+      <div class="skill"><div class="skill-row"><span>Hard work</span><span>95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+    </div>
+
+    <div class="side-card reveal">
+      <h3>My goals</h3>
+      <div class="goal"><b>01</b> Become a great and honoured man.</div>
+      <div class="goal"><b>02</b> Be respected and responsible.</div>
+      <div class="goal"><b>03</b> Become a powerful man of influence.</div>
+      <div class="goal"><b>04</b> Teach at high school and university.</div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="foot-brand mono">pixelkivuki</div>
+  <div>Kelvin Kamau &middot; From Boro Village, Kighumo Sub County, Muranga County, Kenya</div>
+  <div style="margin-top:8px">&copy; 2026 &middot; Designed with faith, discipline and purpose.</div>
+</footer>
+
+<script>
+  var heat = document.getElementById('heatmap');
+  for(var i=0;i<175;i++){
+    var c=document.createElement('div');
+    var n=(i*7+i*i)%11;
+    var level=n>8?4:n>6?3:n>4?2:n>2?1:0;
+    c.className='cell'+(level?' l'+level:'');
+    heat.appendChild(c);
+  }
+
+  var bars=document.querySelectorAll('.bar i');
+  var seen=false;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        bars.forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
+        seen=true;
+      }
+    });
+  },{threshold:.2});
+  bars.forEach(function(b){ obs.observe(b); });
+
+  var reveals=document.querySelectorAll('.reveal');
+  var ro=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); ro.unobserve(e.target); } });
+  },{threshold:.1});
+  reveals.forEach(function(el){ ro.observe(el); });
+</script>
+</body>
+</html>
