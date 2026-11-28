@@ -1,4 +1,4 @@
-<h1 align="center">Hi, I'm YOUR NAME 👋</h1>
+<h1 align="center">Hi, I'm kthumuni-droid 👋</h1>
 
 <h3 align="center">AI & Machine Learning Engineer · Data Enthusiast · Web Developer</h3>
 
@@ -17,7 +17,7 @@
 
 ## 🧭 About Me
 
-I'm a developer based in Kenya working at the intersection of **artificial intelligence, data science, and web development**. I enjoy turning raw data into useful models and shipping them as clean, reliable applications.
+I'm a developer based in Kenya working at the intersection of **artificial intelligence, data science, and web development**. I enjoy turning raw data into useful models and shipping them as clean web applications.
 
 - 🔭 Currently working on: **[your current project, e.g. an NLP-powered web app]**
 - 🌱 Currently learning: **LLMs, MLOps, and scalable system design**
