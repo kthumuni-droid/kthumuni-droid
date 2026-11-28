@@ -1,4 +1,4 @@
-<h1 align="center">Hi, I'm kthumuni-droid 👋</h1>
+<h1 align="center">Hi, I'm Pixel Kivuki 👋</h1>
 
 <h3 align="center">AI & Machine Learning Engineer · Data Enthusiast · Web Developer</h3>
 
@@ -15,19 +15,19 @@
 
 ---
 
-## 🧭 About Me
+## 🧑‍💻 About Me
 
 I'm a developer based in Kenya working at the intersection of **artificial intelligence, data science, and web development**. I enjoy turning raw data into useful models and shipping them as clean web applications.
 
-- 🔭 Currently working on: **[your current project, e.g. an NLP-powered web app]**
+- 🛠️ Currently working on: **[your current project, e.g. an NLP-powered web app]**
 - 🌱 Currently learning: **LLMs, MLOps, and scalable system design**
 - 🤝 Open to: **collaborations, open-source contributions, and AI/ML opportunities**
-- 💬 Ask me about: **Python, machine learning, data analysis, React, and APIs**
-- ⚡ Fun fact: **[add something personal]**
+- 💡 Ask me about: **Python, machine learning, data analysis, React, and APIs**
+- 😄 Fun fact: **[add something personal]**
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
 ### 🤖 AI & Machine Learning
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -56,7 +56,7 @@ I'm a developer based in Kenya working at the intersection of **artificial intel
 ![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
-### ☁️ Tools & Infrastructure
+### 🧰 Tools & Infrastructure
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
@@ -66,7 +66,7 @@ I'm a developer based in Kenya working at the intersection of **artificial intel
 
 ---
 
-## 🚀 Featured Projects
+## 📂 Featured Projects
 
 | Project | Description | Tech |
 |---------|-------------|------|
@@ -77,7 +77,7 @@ I'm a developer based in Kenya working at the intersection of **artificial intel
 
 ---
 
-## 📈 GitHub Stats
+## 📊 GitHub Stats
 
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=kthumuni-droid&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats"/>
